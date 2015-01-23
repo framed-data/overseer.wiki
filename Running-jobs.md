@@ -28,10 +28,13 @@ Overseer uses Datomic to store internal operational data about each job in the s
 When we assert the graph transaction, we are free to specify additional attributes that will be associated with each job inserted:
 
 ```clj
-(d/transact conn (overseer/->graph-txn my-job-graph {:job/organization [:organization/id 123]}))
+(def txns (overseer/->graph-txn my-job-graph {:job/organization [:organization/id 123]}))
+(d/transact conn txns)
 ```
 
-In this case, we are using a Datomic [lookup ref](http://blog.datomic.com/2014/02/datomic-lookup-refs.html), although you are free to define and use attributes however you like. Recall that each job handler is passed a `job` argument which contains all information about the job entity, allowing us to do something like:
+In this case, we are using a Datomic [lookup ref](http://blog.datomic.com/2014/02/datomic-lookup-refs.html), although you are free to define and use attributes however you like. Note that anything you add must be able to be asserted into Datomic, i.e. your attributes must be pre-installed into your database. Overseer does not do any validation on user-supplied data, so if you attempt to assert an attribute that does not exist for example, an error will be thrown.
+
+Recall that each job handler is passed a `job` argument which contains all information about the job entity, allowing us to do something like:
 
 ```clj
 (defn my-job-handler [system job]
