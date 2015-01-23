@@ -1,4 +1,6 @@
-Overseer is a framework for defining and running complex job pipelines. Read for more info:
+Overseer is a Clojure framework for defining and running complex job pipelines. It allows one to define complex workflows as a graph of dependent jobs, and automatically handles scheduling, execution, and failure handling among a pool of workers.
+
+Read for more info:
 
 * [Job handlers and the job graph](https://github.com/framed-data/overseer/wiki/Job-handlers-and-the-job-graph)
 * [Starting a worker](https://github.com/framed-data/overseer/wiki/Starting-a-worker)
