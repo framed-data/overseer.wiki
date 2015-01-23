@@ -12,7 +12,7 @@ There are two key terms in Overseer: job graphs and job handlers. The job graph 
 
 Here, the keys of the graph identify the name or type of the job, and the values are vectors of dependencies. For example, the `:start` job does not depend on anything and can be started immediately, whereas both the `:result1` and `:result2` computation jobs depend on the completion of the `:start` job. Note that in theory since `:result1` and `:result2` do not depend on each other, they may be started in parallel once the `:start` job is complete (Overseer does not currently support parallel execution). The `:publish` job depends on both `:result1` and `:result2`, and will not start running until both of them are complete.
 
-Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/](Error handling in jobs).
+Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [Error handling in jobs](https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/).
 
 Job handlers are how you connect the names from the graph to actual functions that run your code. They are a mapping of the name to a Clojure function. For example:
 
