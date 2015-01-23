@@ -49,3 +49,5 @@ bin/overseer /path/to/myapp.jar myapp.core/job-handlers -c /path/to/config.yml
 ```
 
 `config.yml` is where you define your Datomic URI, and optionally your Sentry DSN for handling exceptions among other options. You can see an example configuration file [here](https://github.com/framed-data/overseer/blob/master/examples/config.yml).
+
+An example Upstart script is provided [here](https://github.com/framed-data/overseer/blob/master/examples/upstart/overseer.conf).
