@@ -12,7 +12,7 @@ Starting jobs in Overseer works by taking a [job graph](https://github.com/frame
 
 ## Passing arguments to jobs
 
-Overseer uses Datomic to store operational data about each job in the system. Normally this includes information such as a unique identifier (a Datomic squuid) and the status of the job (`:started`, `:failed`, and so on). However, Overseer does allow you to attach additional arguments to your jobs. You are free to define your own attributes related to jobs. For example, let's say that each day we run a pipeline of jobs once for each organization in our system. In this case, we may define a Datomic attribute `:job/organization` which is a ref to an existing organization entity, which may be installed as follows:
+Overseer uses Datomic to store internal operational data about each job in the system. Normally this includes attributes such as `:job/id`, a unique identifier (a Datomic squuid), and `:job/status` which indicates the current status of the job (`:started`, `:failed`, and so on). You can see the full schema [here](https://github.com/framed-data/overseer/blob/master/src/overseer/schema.clj). However, Overseer does allow you to attach additional arguments to your jobs. You are free to define your own attributes related to jobs. For example, let's say that each day we run a pipeline of jobs once for each organization in our system. In this case, we may define a Datomic attribute `:job/organization` which is a ref to an existing organization entity, which may be installed as follows:
 
 ```clj
 {:db/id (d/tempid :db.part/db)
