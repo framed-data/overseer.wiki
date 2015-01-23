@@ -1,6 +1,7 @@
-Dependencies and "job graphs" are core concepts in Overseer. In traditional job processors, jobs are treated as individual units of work to be performed with no relation to other jobs. Overseer is explicitly constructed to handle rich job pipelines, where multiple steps are involved and steps may depend on previous steps.
+Dependencies and "job graphs" are core concepts in Overseer. In traditional job processors, jobs are treated as individual units of work to be performed with no relation to other jobs. Overseer is explicitly constructed to handle rich job pipelines, where multiple steps are involved and steps may depend on previous steps.Specifically, there are two key terms in Overseer: job graphs and job handlers. 
 
-There are two key terms in Overseer: job graphs and job handlers. The job graph is a Clojure data structure that defines the your jobs as well as their dependencies. A sample graph might look like this:
+### The job graph
+The job graph is a Clojure data structure that defines the your jobs as well as their dependencies. A sample graph might look like this:
 
 ```clj
 (def sample-job-graph
@@ -14,6 +15,7 @@ Here, the keys of the graph identify the name or type of the job, and the values
 
 Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [Error handling in jobs](https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/).
 
+### Job handlers
 Job handlers are how you connect the names from the graph to actual functions that run your code. They are a mapping of the name to a Clojure function. For example:
 
 ```clj
