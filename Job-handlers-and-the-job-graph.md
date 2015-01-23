@@ -16,7 +16,7 @@ Here, the keys of the graph identify the name or type of the job, and the values
 Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [Error handling in jobs](https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/).
 
 ### Job handlers
-Job handlers are how you connect the names from the graph to ordinary functions that run your code. They are a mapping of the name to a Clojure function. For example:
+Job handlers are how you connect the names from the graph to ordinary functions that run your code. They are specified as a map of `{job-type => <handler-function>}`. For example:
 
 ```clj
 (def sample-job-handlers
