@@ -16,7 +16,7 @@ Overseer uses Datomic to store internal operational data about each job in the s
 
 ```clj
 {:db/id (d/tempid :db.part/db)
- :db/ident :job/company
+ :db/ident :job/organization
  :db/valueType :db.type/ref
  :db/cardinality :db.cardinality/one
  :db/doc "The organization a job is associated with"
@@ -26,13 +26,13 @@ Overseer uses Datomic to store internal operational data about each job in the s
 When we assert the graph transaction, we are free to specify additional attributes that will be associated with each job inserted:
 
 ```clj
-(d/transact conn (overseer/->graph-txn my-job-graph {:job/company [:company/id 123]}))
+(d/transact conn (overseer/->graph-txn my-job-graph {:job/organization [:organization/id 123]}))
 ```
 
 In this case, we are using a Datomic [lookup ref](http://blog.datomic.com/2014/02/datomic-lookup-refs.html), although you are free to define and use attributes however you like. Recall that each job handler is passed a `job` argument which contains all information about the job entity, allowing us to do something like:
 
 ```clj
 (defn my-job-handler [system job]
-  (println "This job belongs to company: " (:job/company job))
+  (println "This job belongs to organization entity: " (:job/organization job))
   ; Process useful information
   )
