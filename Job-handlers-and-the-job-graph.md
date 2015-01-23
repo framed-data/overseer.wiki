@@ -16,7 +16,7 @@ Here, the keys of the graph identify the name or type of the job, and the values
 Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [Error handling in jobs](https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/).
 
 ### Job handlers
-Job handlers are how you connect the names from the graph to actual functions that run your code. They are a mapping of the name to a Clojure function. For example:
+Job handlers are how you connect the names from the graph to ordinary functions that run your code. They are a mapping of the name to a Clojure function. For example:
 
 ```clj
 (def sample-job-handlers
@@ -36,4 +36,4 @@ In practice, it may be more useful to just use symbols referring to a function, 
   })
 ```
 
-All job handlers will be invoked with two arguments: `system` and `job`. `system` is a map containing `:config`, which is the parsed user-specified configuration, and `:conn`, which is an open Datomic connection. `job` is a map representing the Datomic job entity. Normally you shouldn't need to access any internal information about the job, however, if you specify additional arguments within your job entities they will be present here. There is more information about passing arguments to jobs [here](https://github.com/framed-data/overseer/wiki/Starting-jobs#passing-arguments-to-jobs).
+Job handlers are ordinary functions that will be invoked with two special arguments: `system` and `job`. `system` is a map containing `:config`, which is the parsed user-specified configuration, and `:conn`, which is an open Datomic connection. `job` is a map representing the Datomic job entity. Normally you shouldn't need to access any internal information about the job, however, if you specify additional arguments within your job entities they will be present here. There is more information about passing arguments to jobs [here](https://github.com/framed-data/overseer/wiki/Starting-jobs#passing-arguments-to-jobs).
