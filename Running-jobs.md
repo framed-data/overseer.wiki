@@ -38,3 +38,7 @@ In this case, we are using a Datomic [lookup ref](http://blog.datomic.com/2014/0
   (println "This job belongs to organization entity: " (:job/organization job))
   ; Process useful information
   )
+```
+
+## Idempotency
+A very important note is that, at time of writing, Overseer **does not support "exactly-once" semantics when running jobs**. Rather, it's closer to "at-least once". That being said, it's important that jobs be [idempotent](http://en.wikipedia.org/wiki/Idempotence), i.e. able to run multiple times without introducing unwanted effects. The reason for this is that since Overseer does not use any master process which supervises worker nodes, there is a possibility that a worker will reserve and start a job, and a total failure of that worker node will leave the job in a dangling "started" state that will never be resumed or finished. As such, Overseer allows multiple worker nodes to attempt a job in order to minimize the possibility of this. This behavior may be changed in future versions of Overseer.
