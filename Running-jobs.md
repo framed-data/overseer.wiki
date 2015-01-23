@@ -38,7 +38,7 @@ Recall that each job handler is passed a `job` argument which contains all infor
 
 ```clj
 (defn my-job-handler [system job]
-  (println "This job belongs to organization entity: " (:job/organization job))
+  (println "This job's organization entity: " (:job/organization job))
   ; Process useful information
   )
 ```
