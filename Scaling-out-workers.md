@@ -1,0 +1,1 @@
+Since Overseer uses the database as the central point of truth, the number of workers in the system can be arbitrarily scaled out horizontally, limited only by the number of Datomic peers in your license :-). As such, Overseer does not actually utilize any 'master' or 'supervisor' process.
