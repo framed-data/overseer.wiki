@@ -5,7 +5,9 @@ Starting jobs in Overseer works by taking a [job graph](https://github.com/frame
 (require '[overseer.api :as overseer])
 
 (def my-job-graph {...})
-(def conn (d/connect "datomic:free://localhost:4334/overseer")) ; Modify as appropriate
+
+; Modify URI as appropriate for your application
+(def conn (d/connect "datomic:free://localhost:4334/overseer")) 
 
 (d/transact conn (overseer/->graph-txn my-job-graph))
 ```
