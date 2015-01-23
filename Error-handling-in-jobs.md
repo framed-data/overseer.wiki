@@ -1,7 +1,7 @@
 Overseer can handle failures within jobs in one of two ways.
 
 ### Failed jobs
-Overseer will catch exceptions that occur within your jobs, and automatically update the job's status to `:failed`. There is a helper in the API for this which you can use within your handlers:
+Overseer will catch exceptions that occur within your jobs, log the error to STDOUT, and automatically update the job's status to `:failed`. There is a helper in the API for this which you can use within your handlers:
 
 ```clj
 (require '[overseer.api :as overseer])
