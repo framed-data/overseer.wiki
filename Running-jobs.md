@@ -45,3 +45,7 @@ Recall that each job handler is passed a `job` argument which contains all infor
 
 ## Idempotency
 A very important note is that, at time of writing, Overseer **does not support "exactly-once" semantics when running jobs**. Rather, it's closer to "at-least once". That being said, it's important that jobs be [idempotent](http://en.wikipedia.org/wiki/Idempotence), i.e. able to run multiple times without introducing unwanted effects. The reason for this is that since Overseer does not use any master process which supervises worker nodes, there is a possibility that a worker will reserve and start a job, and a total failure of that worker node will leave the job in a dangling "started" state that will never be resumed or finished. As such, Overseer allows multiple worker nodes to attempt a job in order to minimize the possibility of this. This behavior may be changed in future versions of Overseer.
+
+## Worker pools
+
+Note that if you have a pool of worker machines, Overseer provides no guarantee that all of the jobs in a particular graph will run on a single worker - this is an explicit design decision for throughput. Take note to design your jobs/assumptions accordingly, i.e. state on a local disk for one job cannot be assumed to be present for the next.
