@@ -20,10 +20,10 @@ Job handlers are how you connect the names from the graph to ordinary functions 
 
 ```clj
 (def sample-job-handlers
-  {:start (fn [_ _] (println "Hello from the :start job!"))
-   :result1 (fn [_ _] (println "Hello from the :result1 job!"))
-   :result2 (fn [_ _] (println "Hello from the :result2 job!"))
-   :publish (fn [_ _] (println "Hello from the :publish job!"))})
+  {:start (fn [_] (println "Hello from the :start job!"))
+   :result1 (fn [_] (println "Hello from the :result1 job!"))
+   :result2 (fn [_] (println "Hello from the :result2 job!"))
+   :publish (fn [_] (println "Hello from the :publish job!"))})
 ```
 
 In practice, it may be more useful to just use symbols referring to a function, e.g.
@@ -36,6 +36,6 @@ In practice, it may be more useful to just use symbols referring to a function, 
   })
 ```
 
-Job handlers are ordinary functions that will be invoked with two special arguments: `system` and `job`. `system` is a map containing `:config`, which is the parsed user-specified configuration, and `:conn`, which is an open Datomic connection. `job` is a map representing the Datomic job entity. Normally you shouldn't need to access any internal information about the job, however, if you specify additional arguments within your job entities they will be present here. There is more information about passing arguments to jobs [here](https://github.com/framed-data/overseer/wiki/Running-jobs#passing-arguments-to-jobs).
+Job handlers are ordinary functions that will be invoked with a single argument: a `job` Datomic entity map. Normally you shouldn't need to access any internal information about the job, however, if you specify additional arguments within your job entities they will be present here. There is more information about passing arguments to jobs [here](https://github.com/framed-data/overseer/wiki/Running-jobs#passing-arguments-to-jobs).
 
 The return value of job handlers is ignored; as long as a job completes without throwing an exception, it is presumed to have succeeded and marked as such. By definition, this means that jobs complete their work by means of side effects, such as computing a result and storing it in a database or uploading to a storage service.
