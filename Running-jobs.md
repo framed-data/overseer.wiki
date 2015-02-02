@@ -37,7 +37,7 @@ In this case, we are using a Datomic [lookup ref](http://blog.datomic.com/2014/0
 Recall that each job handler is passed a `job` argument which contains all information about the job entity, allowing us to do something like:
 
 ```clj
-(defn my-job-handler [system job]
+(defn my-job-handler [job]
   (println "This job's organization entity: " (:job/organization job))
   ; Process useful information
   )
