@@ -1,5 +1,5 @@
 Harnesses are a mechanism to 'wrap' job handlers and add additional functionality,
-similar to [Ring middleware](https://github.com/ring-clojure/ring/wiki/Concepts#middleware)
+similar to [Ring middleware](https://github.com/ring-clojure/ring/wiki/Concepts#middleware).
 
 `overseer.api/harness` accepts a standard [job handler](https://github.com/framed-data/overseer/wiki/Job-handlers-and-the-job-graph#job-handlers) (map or function) and a
 `wrapper` function which will be called with the *function* specified
@@ -15,8 +15,8 @@ For example, a harness that simply implements the default behavior is:
     (f job)))
 ```
 
-A more substantive harnesses can be used to provide jobs with additional
-context, for example a database connection:
+A more substantive harnesses can be used to catch/handle exceptions that occur within jobs,
+or perhaps record information about job execution such as timing. For example:
 
 ```clj
 (defn exception-harness [f]
@@ -40,7 +40,7 @@ Following the example, within your handler:
 ```
 
 If your handler is a map, you can optionally specify a key to harness a
-specific stage; the default is :process. To harness a post-processor:
+specific stage; the default stage is `:process`. For example, to harness a post-processor:
 
 ```clj
 {:my-job (overseer.api/harness my-job/run :post-process my-harness)}
