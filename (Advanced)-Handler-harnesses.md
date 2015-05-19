@@ -22,7 +22,7 @@ or perhaps record information about job execution such as timing. For example:
 (defn exception-harness [f]
   (fn [job]
     (try
-      (f)
+      (f job)
     (catch Exception ex
       (println "An exception occurred within a job!" (.getMessage ex)))))
 ```
