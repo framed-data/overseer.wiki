@@ -35,7 +35,7 @@ In the job-handlers map, one specifies
 
 Following the example, within your handler:
 
-```
+```clj
 (defn run [{:keys [conn] :as job}] ...)
 ```
 
