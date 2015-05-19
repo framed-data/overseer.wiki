@@ -1,7 +1,7 @@
 Harnesses are a mechanism to 'wrap' job handlers and add additional functionality,
 similar to [Ring middleware](https://github.com/ring-clojure/ring/wiki/Concepts#middleware)
 
-`overseer.api/harness` a standard [job handler](https://github.com/framed-data/overseer/wiki/Job-handlers-and-the-job-graph#job-handlers) (map or function) and a
+`overseer.api/harness` accepts a standard [job handler](https://github.com/framed-data/overseer/wiki/Job-handlers-and-the-job-graph#job-handlers) (map or function) and a
 `wrapper` function which will be called with the *function* specified
 in your handler and is expected to return a new *function* with the
 same signature. If your handler is a map, it will be transparently
