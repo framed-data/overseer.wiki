@@ -19,11 +19,12 @@ A more substantive harnesses can be used to provide jobs with additional
 context, for example a database connection:
 
 ```clj
-(defn my-harness [f]
+(defn exception-harness [f]
   (fn [job]
-    (-> job
-        (assoc :conn (d/connect my-datomic-uri))
-        (f))))
+    (try
+      (f)
+    (catch Exception ex
+      (println "An exception occurred within a job!" (.getMessage ex)))))
 ```
 
 In the job-handlers map, one specifies
@@ -55,8 +56,3 @@ clojure.core/identity, meaning you can write your handlers in a single way, e.g.
 ```
 
 and uniformly harness a set of handlers.
-
-The astute reader will notice that using a harness to `assoc` additional context as in the 
-example is also possible (and more semantic) using a [pre-processor](https://github.com/framed-data/overseer/wiki/Job-handlers-and-the-job-graph#job-handlers). However, harnesses are much more general than pre-processors.
-For example, one could wrap handlers in a harness that catches/handles exceptions thrown from within jobs,
-or records metrics about the job execution such as timing.
