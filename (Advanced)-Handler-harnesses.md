@@ -15,8 +15,8 @@ For example, a harness that simply implements the default behavior is:
     (f job)))
 ```
 
-A more substantive harnesses can be used to catch/handle exceptions that occur within jobs,
-or perhaps record information about job execution such as timing. For example:
+A more substantive harnesses can be used to implement custom application-level exception handling for
+errors that occur within jobs (Overseer catches and logs all errors by default), or perhaps record information about job execution such as timing. For example:
 
 ```clj
 (defn exception-harness [f]
