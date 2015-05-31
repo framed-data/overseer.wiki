@@ -11,7 +11,7 @@ The job graph is a Clojure data structure that defines your jobs and their depen
    :publish [:result1 :result2]})
 ```
 
-Here, the keys of the graph identify the name or type of the job, and the values are vectors of dependencies. For example, the `:start` job does not depend on anything and can be started immediately, whereas both the `:result1` and `:result2` computation jobs depend on the completion of the `:start` job. Note that in theory since `:result1` and `:result2` do not depend on each other, they may be started in parallel once the `:start` job is complete (Overseer does not currently support parallel execution). The `:publish` job depends on both `:result1` and `:result2`, and will not start running until both of them are complete.
+Here, the keys of the graph identify the name or type of the job, and the values are vectors of dependencies. For example, the `:start` job does not depend on anything and can be started immediately, whereas both the `:result1` and `:result2` computation jobs depend on the completion of the `:start` job. Note that in theory since `:result1` and `:result2` do not depend on each other, they may be started in parallel once the `:start` job is complete (Overseer does not currently implement parallel execution on a per-worker basis). The `:publish` job depends on both `:result1` and `:result2`, and will not start running until both of them are complete.
 
 Overseer manages all of these dependencies, and will make sure that no worker will start a job whose dependencies are not completed. It can also handle failures within jobs in several ways - see the wiki page on [Error handling in jobs](https://github.com/framed-data/overseer/wiki/Error-handling-in-jobs/).
 
