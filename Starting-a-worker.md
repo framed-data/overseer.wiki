@@ -13,9 +13,7 @@ You can start an Overseer worker from within your own application code using the
    :sleep-time 10000 ; ms
   })
 
-(def conn (d/connect (get-in config [:datomic :uri])))
-
-(overseer/start job-handlers {:config config :conn conn})
+(overseer/start config job-handlers)
 ```
 
 See [this page]() for information on how to define the job handlers.
