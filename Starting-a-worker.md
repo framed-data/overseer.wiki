@@ -33,10 +33,8 @@ An sample executable class might look like:
   {:datomic {:uri "datomic:free://localhost:4334/overseer"}
    :sleep-time 10000})
 
-(def conn (d/connect (get-in config [:datomic :uri])))
-
 (defn -main [& args]
-  (overseer/start myapp.core/job-handlers {:config config :conn conn}))
+  (overseer/start config myapp.core/job-handlers))
 ```
 
 ## Starting Overseer as an executable
