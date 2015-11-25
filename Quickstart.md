@@ -57,7 +57,7 @@ There are a few important components at play here. First is `job-graph`: this is
 
 Overseer does some magic behind the scenes - since `:result1` and `:result2` do not depend on each other, as soon as the `:start` job finishes, both `:result1` and `:result2` may start executing immediately in parallel on different machines in your cluster, depending on your configuration!
 
-The next important concept is `job-handlers`. This is a Clojure map where the keys are job types corresponding to the dependency graph from before, and the values are ordinary Clojure functions to run. Overseer will automatically call these functions and pass in a `job` argument, which is a map of information about the current job; more on that later. The example functions just print a simple message to stdout and don't do anything meaningful; real jobs of course will likely perform computation and persist their results to external storage, enabling data dependencies between jobs.
+The next important concept is `job-handlers`. This is a Clojure map where the keys are job types corresponding to the dependency graph from before, and the values are ordinary Clojure functions to run. Overseer will automatically call these functions and pass in a `job` argument, which is a map of information about the current job. The example functions just print a simple message to stdout and don't do anything meaningful; real jobs of course will likely perform computation and persist their results to external storage, enabling data dependencies between jobs.
 
 That's all we need to start Overseer running! An instance of Overseer running on a machine is usually called a "worker"; you can scale a cluster to an arbitrary number of workers, who will coordinate through a central Datomic installation. We can now compile our code and start a worker running:
 
@@ -71,7 +71,7 @@ You should see a startup message printed to stdout, and then a loop of "waiting 
 In a separate terminal, we can fire up `lein repl` and insert some jobs into the system. Jobs are entered with ordinary Datomic transactions, which Overseer provides helpers to construct, and at which point workers will pick up the jobs and execute them. Here's how to insert an entire job graph at once - this will generate unstarted instances of `:start`, `:result1`, `:result2`, and `:finish`, which will be executed by workers as their dependencies become satisfied.
 
 ```
-(require '[overseer.api :as overseer])
+myapp.core=> (require '[overseer.api :as overseer])
 myapp.core=> (require '[myapp.core :as myapp])
 myapp.core=> (def txns (overseer/->graph-txn myapp/job-graph))
 myapp.core=> @(d/transact (d/connect uri) txns)
