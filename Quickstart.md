@@ -13,7 +13,7 @@ First we'll need to get dependencies in place. Overseer stores its operational d
 
 This example uses the free edition of Datomic, but Datomic Pro is supported as well; just substitute your Datomic Pro dependency instead of `datomic-free`, and modify the Overseer dependency shown here with `[io.framed/overseer "0.7.2" :exclusions [com.datomic/datomic-free]]`. The `myapp.core` namespace contains our main entry point, so we make sure to AOT-compile it.
 
-Next up we'll set up Datomic and install Overseer's schema, so fire up `lein repl`. If you already have a Datomic database set up and running, you can substitute your URI here and Overseer will integrate with your existing DB, so you can skip this first step. Otherwise you'll need to create a database:
+Next up we'll set up Datomic and install Overseer's schema, so fire up `lein repl`. If you already have a Datomic database set up and running, you can substitute your URI here and Overseer will integrate with your existing DB, so you can skip this first step. Otherwise you'll need to make sure Datomic is running and create a database:
 
 ```clj
 myapp.core=> (require '[datomic.api :as d])
